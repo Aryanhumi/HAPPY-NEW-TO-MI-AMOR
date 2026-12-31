@@ -108,8 +108,8 @@ const WISHES = [
   "May you always remember how deeply i love u, and appreciate how you are and how u make me also feel special and you are very brave to handle things especially on the tough days.",
   "god brings u so much joy love and happines , and ya that late-night talks, and memories we'll laugh about for decades.",
   "May this year surprise you with good news, gentle people, and moments that make you pause and smile. and dont forget me ",
-  "Wishing you endless good health, radiant confidence, and the exact kind of happiness you give everyone else."
-  "this thing is nothing infront of joy u give to me happy new yr my love i love u so so so much and may i be ur life partner i hope "
+  "Wishing you endless good health, radiant confidence, and the exact kind of happiness you give everyone else.",
+  "this thing is nothing infront of joy u give to me happy new yr my love i love u so so so much and may i be ur life partner i hope ",
   "lot of pucchi from my side happy new yr idk ab kab milege but jab bhi hoga palang tod pyar hoga "
 ];
 
