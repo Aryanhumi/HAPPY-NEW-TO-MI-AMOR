@@ -1,0 +1,215 @@
+/* ==========================================================================
+   NEW YEAR 2027 GIFT WEBSITE — STYLESHEET
+   Customize colors below inside :root if you want a different theme!
+   ========================================================================== */
+
+:root {
+  --bg-deep: #0b1120;
+  --bg-card: rgba(17, 25, 45, 0.72);
+  --gold: #d4af37;
+  --gold-light: #f3d98b;
+  --cream: #faf7f2;
+  --rose: #e6b8a2;
+  --muted: #94a3b8;
+  --border-gold: rgba(212, 175, 55, 0.28);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-deep);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+/* Shimmering Gold Gradient Text */
+.gold-text {
+  background: linear-gradient(120deg, #f3d98b 0%, #d4af37 45%, #fff2c6 70%, #c59b27 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Glassmorphism Navigation & Cards */
+.glass-nav {
+  background: rgba(11, 17, 32, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle Hero Vignette */
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 17, 32, 0.55) 0%,
+    rgba(11, 17, 32, 0.35) 45%,
+    rgba(11, 17, 32, 0.92) 92%,
+    #0b1120 100%
+  );
+}
+
+/* Floating Ambient Canvas */
+#starfield-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Photo Gallery Polaroid Hover */
+.gallery-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 54px rgba(212, 175, 55, 0.18);
+  border-color: rgba(243, 217, 139, 0.65);
+}
+
+.gallery-card img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Interactive Wax-Sealed Envelope */
+.envelope-wrapper {
+  perspective: 1200px;
+}
+
+.envelope-card {
+  background: linear-gradient(145deg, #1b253f 0%, #101729 100%);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 242, 198, 0.15);
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.wax-seal {
+  background: radial-gradient(circle at 32% 32%, #f3d98b, #c59b27 60%, #8a6614 100%);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.wax-seal:hover {
+  transform: scale(1.08);
+  box-shadow: 0 14px 32px rgba(212, 175, 55, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.letter-paper {
+  background: linear-gradient(180deg, #fcfaf5 0%, #f5efe3 100%);
+  color: #1f2430;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.5);
+}
+
+/* 3D Flip Cards ("Little Things I Adore") */
+.flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.18) 0%, rgba(230, 184, 162, 0.12) 100%), #131c33;
+  border: 1px solid rgba(243, 217, 139, 0.45);
+  overflow-y: auto;
+}
+
+/* Filter Pill Active State */
+.filter-btn.active {
+  background: linear-gradient(120deg, #f3d98b, #d4af37);
+  color: #0b1120;
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* Subtle Pulse for CTA */
+@keyframes gentlePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+}
+
+.pulse-gold {
+  animation: gentlePulse 2.8s infinite;
+}
+
+/* Lightbox Backdrop */
+#lightbox-modal {
+  background: rgba(6, 10, 20, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Toast Notification */
+#toast {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Hide scrollbars cleanly where needed */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

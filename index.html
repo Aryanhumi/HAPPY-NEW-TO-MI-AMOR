@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDIT HERE: Change the tab title with her name -->
+  <title>Happy New Year 2027 — For My Dearest Friend</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Icons & Confetti -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- Your Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-[#d4af37]/30 selection:text-[#fff2c6]">
+  <!-- Ambient Starfield Layer -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-40 glass-nav">
+    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 text-[#f3d98b] font-serif-display text-lg tracking-wide whitespace-nowrap">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        <!-- EDIT HERE: Header label -->
+        <span>For You &middot; 2027</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm text-[#cbd5e1]">
+        <a href="#memories" class="hover:text-[#f3d98b] transition-colors whitespace-nowrap">Memories</a>
+        <a href="#gallery" class="hover:text-[#f3d98b] transition-colors whitespace-nowrap">Gallery</a>
+        <a href="#letter" class="hover:text-[#f3d98b] transition-colors whitespace-nowrap">Letter</a>
+        <a href="#adore" class="hover:text-[#f3d98b] transition-colors whitespace-nowrap">Why You</a>
+        <a href="#wishes" class="hover:text-[#f3d98b] transition-colors whitespace-nowrap">Wishes</a>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="music-toggle" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border border-[#d4af37]/35 text-[#cbd5e1] hover:border-[#f3d98b] hover:text-[#f3d98b] transition-colors whitespace-nowrap">
+          <i data-lucide="music" class="w-3.5 h-3.5"></i>
+          <span id="music-label">Play Chimes</span>
+        </button>
+        <button type="button" data-celebrate class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-[#f3d98b] to-[#d4af37] text-[#0b1120] hover:brightness-110 transition whitespace-nowrap">
+          <i data-lucide="party-popper" class="w-3.5 h-3.5"></i>
+          <span>Celebrate</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden p-2 rounded-lg text-[#f3d98b] hover:bg-white/5">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-[#d4af37]/15 bg-[#0b1120]/95">
+      <div class="flex flex-col gap-3 text-sm text-[#e2e8f0]">
+        <a href="#memories" class="py-1 hover:text-[#f3d98b]">Our Memories</a>
+        <a href="#gallery" class="py-1 hover:text-[#f3d98b]">Photo Gallery</a>
+        <a href="#letter" class="py-1 hover:text-[#f3d98b]">A Letter For You</a>
+        <a href="#adore" class="py-1 hover:text-[#f3d98b]">Little Things I Adore</a>
+        <a href="#wishes" class="py-1 hover:text-[#f3d98b]">2027 Wish Jar</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16 px-5">
+      <!-- Background Image (EDIT images/hero-bg.png to swap) -->
+      <img src="images/hero-bg.png" alt="Starry golden New Year sky" class="absolute inset-0 w-full h-full object-cover object-center" />
+      <div class="hero-overlay absolute inset-0"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#d4af37]/40 bg-[#0b1120]/50 backdrop-blur-md text-xs uppercase tracking-[0.22em] text-[#f3d98b] mb-6">
+          <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+          <!-- EDIT HERE: Small eyebrow greeting -->
+          <span>A Little Surprise For Someone Very Special!!</span>
+        </div>
+
+        <h1 class="font-serif-display text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.08] tracking-tight mb-5">
+          Happy New Year,
+          <br />
+          <!-- EDIT HERE: Replace "My Dear Friend" with her actual name! -->
+          <span class="gold-text italic">Mi Amor ❤️</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#e2e8f0]/90 max-w-xl mx-auto leading-relaxed mb-9 font-light">
+          <!-- EDIT HERE: Your opening line -->
+          Before the clock carries us into 2027 🎉✨, I wanted to freeze 🥶 a few of our favorite memories in one little corner of the internet—just to remind you how grateful I am to have you for me cutipie 😘😍.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#letter" class="pulse-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#f3d98b] to-[#d4af37] text-[#0b1120] font-semibold text-sm hover:brightness-110 transition">
+            <i data-lucide="mail-open" class="w-4 h-4"></i>
+            <span>Open Your Letter</span>
+          </a>
+          <button type="button" data-celebrate class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-[#f3d98b]/50 bg-[#0b1120]/45 text-[#faf7f2] font-medium text-sm hover:bg-[#d4af37]/15 transition backdrop-blur-md">
+            <i data-lucide="sparkles" class="w-4 h-4 text-[#f3d98b]"></i>
+            <span>Launch Fireworks</span>
+          </button>
+        </div>
+
+        <div class="mt-14 flex items-center justify-center gap-2 text-xs text-[#f3d98b]/75 tracking-widest uppercase">
+          <span>Scroll to relive 2026</span>
+          <i data-lucide="arrow-down" class="w-3.5 h-3.5 animate-bounce"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MEMORIES TIMELINE ==================== -->
+    <section id="memories" class="py-24 px-5 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-3">Chapter One</p>
+        <h2 class="font-serif-display text-3xl sm:text-5xl text-[#faf7f2] mb-4">Our Favorite Moments</h2>
+        <p class="text-sm sm:text-base text-[#94a3b8]">
+          Some days pass in a blur. Others stay with you all year. Here are a few snapshots from 2026 that meant the world to me.
+        </p>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-7">
+          <button type="button" data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-xs border border-[#d4af37]/30 text-[#e2e8f0] transition">All Moments</button>
+          <button type="button" data-filter="cozy" class="filter-btn px-4 py-1.5 rounded-full text-xs border border-[#d4af37]/30 text-[#e2e8f0] transition hover:border-[#f3d98b]">Cozy Days</button>
+          <button type="button" data-filter="adventures" class="filter-btn px-4 py-1.5 rounded-full text-xs border border-[#d4af37]/30 text-[#e2e8f0] transition hover:border-[#f3d98b]">Adventures</button>
+          <button type="button" data-filter="laughs" class="filter-btn px-4 py-1.5 rounded-full text-xs border border-[#d4af37]/30 text-[#e2e8f0] transition hover:border-[#f3d98b]">Pure Laughs</button>
+        </div>
+      </div>
+
+      <!-- Vertical Center Line + Rendered Cards -->
+      <div class="relative">
+        <div class="hidden md:block absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[#d4af37]/45 to-transparent"></div>
+        <div id="timeline-list" class="space-y-8 md:space-y-12"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PHOTO GALLERY ==================== -->
+    <section id="gallery" class="py-24 px-5 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-3">Chapter Two</p>
+        <h2 class="font-serif-display text-3xl sm:text-5xl text-[#faf7f2] mb-4">Frames of Us</h2>
+        <p class="text-sm sm:text-base text-[#94a3b8]">
+          Click any photo to open it full screen with the little note behind it.
+        </p>
+      </div>
+
+      <!-- Gallery Cards injected by script.js -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 reveal"></div>
+    </section>
+
+    <!-- ==================== HEARTFELT LETTER (ENVELOPE) ==================== -->
+    <section id="letter" class="py-24 px-5 max-w-3xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-3">Chapter Three</p>
+        <h2 class="font-serif-display text-3xl sm:text-5xl text-[#faf7f2] mb-4">A Letter For You</h2>
+        <p class="text-sm sm:text-base text-[#94a3b8]">Tap the golden wax seal below to open your New Year note.</p>
+      </div>
+
+      <div class="envelope-wrapper reveal">
+        <!-- Sealed State -->
+        <div id="envelope-sealed" class="envelope-card rounded-3xl p-10 sm:p-16 text-center relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-56 h-56 rounded-full bg-[#d4af37]/10 blur-3xl pointer-events-none"></div>
+          <p class="font-serif-display italic text-xl sm:text-2xl text-[#f3d98b] mb-2">Delivered with warmth</p>
+          <p class="text-xs uppercase tracking-[0.25em] text-[#94a3b8] mb-10">December 31, 2026 &rarr; 2027</p>
+
+          <button id="open-envelope-btn" type="button" class="wax-seal w-24 h-24 rounded-full mx-auto flex items-center justify-center text-[#0b1120] focus:outline-none focus:ring-4 focus:ring-[#f3d98b]/40">
+            <i data-lucide="heart" class="w-9 h-9 fill-current"></i>
+          </button>
+
+          <p class="text-xs text-[#cbd5e1] mt-7 tracking-wider uppercase">Tap the seal to read</p>
+        </div>
+
+        <!-- Opened Letter State -->
+        <div id="letter-opened" class="hidden letter-paper rounded-3xl p-8 sm:p-12 md:p-14 relative">
+          <div class="flex items-center justify-between border-b border-[#d4af37]/30 pb-4 mb-7">
+            <span class="text-xs uppercase tracking-[0.22em] text-[#8a6614] font-semibold">December 31, 2026</span>
+            <button id="close-letter-btn" type="button" class="text-xs text-[#64748b] hover:text-[#1f2430] inline-flex items-center gap-1 transition">
+              <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+              <span>Fold letter</span>
+            </button>
+          </div>
+
+          <!-- EDIT HERE: Write your real heartfelt letter below! -->
+          <div class="font-serif-display space-y-5 text-base sm:text-lg leading-[1.85] text-[#272c38]">
+            <p class="text-xl italic text-[#8a6614]">My cutie patooti chole bhature rasmali ,</p>
+
+            <p>
+              As this year gently comes to a close, I just wanted to pause and tell you something I probably don't say often enough: having you in my life has been one of the brightest gifts of 2026.
+            </p>
+
+            <p>
+              i m blessed to have u. hamie itna jyada time bhi ni hua h but still it feels ki pta ni ik u from itne time se u brought my soft side out and wo sab jo bhi i do ,i love u so much ki isme likhna is not enough❤️
+            </p>
+
+            <p>
+              and dont be sad ki ur alone this new yr because ur not in ur mind and heart im there always and same for me also jitna bhi we fight we care for each other and love harder i k we are not easy to love but i try u try thats what matters right .
+            <p>
+
+            <p>
+              i always see future with u what will happen what we ill be like always imagine scenarios(sorry for spelling ,english sikha de bola tha) and soch ke i get so happy u me our 2 baby ,me u living together going for trip in countries having sex all day we go gym u look more hot in future and mai thoda chubby ho gya because tune khila pila ke mota kr dia mujhe and khud hot ho gai taki koi aur ladki na dakhe mujhe 😶‍🌫️ , you use to call me baby and now u call me daddy 😘
+            </p>
+
+            <p>
+              and mai tujhe itna pyar krna cahata hu ki i cant even imagine like how when we see butterfly we get happy waise i want to be ur good daddy and bad daddy ,i want you to cry on my shoulder and keep ur legs on my shoulder too, i want to hold ur hands hold my that also ,i want to kiss ur lips dont ask me which one [both🤤😊] ,i want to be ur everything vendor,tailor,chef,barber,plumber,doctor,teacher everything in both ways u can imagine.
+            </p>
+
+            <p>
+              and im sorry to be ur night mare sometimes , pgl hu na thoda manage baki my bunty is missing u and ur everything,hello from banty.👄🫶
+            </p>
+
+            <p>
+              Thank you for showing up, for listening with your whole heart, and for bringing so much warmth and comfort whenever im around u or talk to u. I'm genuinely telling giving u love brings me joy giving u gidts and surprises and ur rxn makes me feel that ya yahi to cahiye tha.
+            </p>
+
+            <p>
+              Walking into 2027, my biggest wish for you is that life returns even a fraction of the kindness you pour into everyone around you. No matter where the next twelve months take us, you'll always be my person jisse i can love fight and show my drama.
+            </p>
+
+            <div class="pt-4">
+              <p class="text-base text-[#475569]">With all my love,care,lust and everything </p>
+              <!-- EDIT HERE: Replace with your name -->
+              <p class="text-2xl italic text-[#8a6614] mt-1">i love you from my top to bottom ,your gadha 😘</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FLIP CARDS ("LITTLE THINGS I ADORE") ==================== -->
+    <section id="adore" class="py-24 px-5 max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-3">Chapter Four</p>
+        <h2 class="font-serif-display text-3xl sm:text-5xl text-[#faf7f2] mb-4">Little Things I Adore</h2>
+        <p class="text-sm sm:text-base text-[#94a3b8]">Tap each card to flip it and reveal a small truth about you.</p>
+      </div>
+
+      <!-- EDIT HERE: Personalize the 4 cards below -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-12 h-12 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#f3d98b] mb-4">
+                <i data-lucide="sun" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif-display text-lg text-[#faf7f2]">Your Energy</h3>
+              <p class="text-xs text-[#94a3b8] mt-2">Tap to flip</p>
+            </div>
+            <div class="flip-card-back p-6 flex justify-center text-center">
+              <p class="my-auto text-sm text-[#f3f0ea] leading-relaxed">
+                You walk into a room and somehow make everything feel lighter, warmer, and immediately safer. ppl around u feel very happy and ki its ur magic that u does although u might keep a mask and even when ur not feeling good , dont worry sweety im here where u dont need to wear ur mask and i love u so much even though kuch bhi ho.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-12 h-12 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#f3d98b] mb-4">
+                <i data-lucide="smile" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif-display text-lg text-[#faf7f2]">Your Laugh</h3>
+              <p class="text-xs text-[#94a3b8] mt-2">Tap to flip</p>
+            </div>
+            <div class="flip-card-back p-6 flex justify-center text-center">
+              <p class="my-auto text-[#f3f0ea] leading-relaxed">
+                The most contagious laugh in the world—guaranteed to turn any exhausting day around in seconds. when u laugh when ever something funny or romantic happens when u giggle u look like an angle ,i like when u ll smile on by stupid jokes 🙃 like that loud wla laugh bhi mn krta h itni pucchi kru ki ap usi se pregnent ho jao 😊
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-12 h-12 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#f3d98b] mb-4">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif-display text-lg text-[#faf7f2]">Your katila sharir 😁</h3>
+              <p class="text-xs text-[#94a3b8] mt-2">Tap to flip</p>
+            </div>
+            <div class="flip-card-back p-6 flex justify-center text-center">
+              <p class="my-auto text-sm text-[#f3f0ea] leading-relaxed">
+                I think ap thor ki chachi ho apko chute hi mare body mai current pass hota and apka lia mera storm breaker charge up ho jata h 😌 kabhi kabhi to chune ka bhi zarurat ni h aise hi ho jata h matlab ki tu chiz badi h mast mast in short mn krta h kha lu moch khau darinda ban jau apka personal toy🤤
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-12 h-12 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/35 flex items-center justify-center text-[#f3d98b] mb-4">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <h3 class="font-serif-display text-lg text-[#faf7f2]">Your Strength</h3>
+              <p class="text-xs text-[#94a3b8] mt-2">Tap to flip</p>
+            </div>
+            <div class="flip-card-back p-6 flex justify-center text-center">
+              <p class="my-auto text-sm text-[#f3f0ea] leading-relaxed">
+                Watching how gracefully you handle hard days constantly matlab pta bhi ni chalne deti h ,seekhna padega apse ye to. i always say ur strong wo mai aise hi ni bolta i mean it ur because jitna chiz u have seen i can see small changes u say im proud of u my cutie baby but mera thoda uper ka mala khali h so kabhi kabhi ulta bol deta hu i, sorry but ur very very strong my sweety im blessed to have u my rasmalai. missing ur tummy when i used to hold it from back that softness matlab wahhhhhhhhhh🤤😘
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2027 WISH JAR ==================== -->
+    <section id="wishes" class="py-24 px-5 max-w-3xl mx-auto">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 text-center reveal relative overflow-hidden">
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#e6b8a2]/10 blur-3xl pointer-events-none"></div>
+        <p class="text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-3">Final Toast</p>
+        <h2 class="font-serif-display text-3xl sm:text-4xl text-[#faf7f2] mb-4">Your 2027 Wish Jar</h2>
+        <p class="text-sm text-[#94a3b8] max-w-md mx-auto mb-8">
+          Whenever you need a little reminder of what I'm wishing for you this year, pull a note from the jar.
+        </p>
+
+        <div class="min-h-[96px] flex items-center justify-center px-4 py-5 rounded-2xl bg-[#0b1120]/60 border border-[#d4af37]/25 mb-8">
+          <p id="wish-output" class="font-serif-display italic text-lg sm:text-xl text-[#f3d98b] transition-opacity duration-200 leading-relaxed">
+            "May 2027 bring you mornings that feel soft, coffee that hits just right, and peace that stays."
+          </p>
+        </div>
+
+        <button id="draw-wish-btn" type="button" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#f3d98b] to-[#d4af37] text-[#0b1120] font-semibold text-sm hover:brightness-110 transition">
+          <i data-lucide="wand-sparkles" class="w-4 h-4"></i>
+          <span>Pull Another Wish</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-[#d4af37]/15 py-10 px-5 text-center">
+    <p class="font-serif-display italic text-lg text-[#f3d98b] mb-1">Here's to 2027 and every chapter after.</p>
+    <!-- EDIT HERE: Footer signature -->
+    <p class="text-xs text-[#94a3b8]">Crafted with genuine care &middot; Happy New Year</p>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lightbox-close" type="button" aria-label="Close photo viewer" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <button id="lightbox-prev" type="button" aria-label="Previous photo" class="hidden sm:flex absolute left-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white items-center justify-center transition">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <button id="lightbox-next" type="button" aria-label="Next photo" class="hidden sm:flex absolute right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white items-center justify-center transition">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-3xl w-full glass-card rounded-2xl overflow-hidden">
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[65vh] object-contain bg-[#060a14]" />
+      <video id="lightbox-video" controls playsinline class="hidden w-full max-h-[65vh] bg-[#060a14]"></video>
+      <div class="p-5 sm:p-6">
+        <p id="lightbox-date" class="text-xs uppercase tracking-widest text-[#d4af37] mb-1"></p>
+        <h3 id="lightbox-title" class="font-serif-display text-2xl text-[#faf7f2] mb-2"></h3>
+        <p id="lightbox-caption" class="text-sm text-[#cbd5e1] leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4">
+    <div class="px-5 py-2.5 rounded-full glass-card border-[#f3d98b]/45 text-xs sm:text-sm text-[#f3d98b] flex items-center gap-2 shadow-xl">
+      <i data-lucide="sparkles" class="w-4 h-4"></i>
+      <span id="toast-text">Cheers!</span>
+    </div>
+  </div>
+
+  <!-- Your JavaScript -->
+  <script src="script.js"></script>
+  <audio id="bg-music" src="music.mp3" loop></audio>
+</body>
+</html>
